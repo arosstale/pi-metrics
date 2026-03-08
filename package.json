@@ -1,0 +1,10 @@
+{
+  "name": "@artale/pi-metrics",
+  "version": "1.0.0",
+  "description": "Code metrics and health. Lines of code, cyclomatic complexity, tech debt indicators by language.",
+  "keywords": ["pi-package", "pi-extension", "metrics", "complexity", "loc"],
+  "license": "MIT",
+  "author": "artale",
+  "repository": { "type": "git", "url": "https://github.com/arosstale/pi-metrics.git" },
+  "extensions": ["extensions/pi-metrics.ts"]
+}
