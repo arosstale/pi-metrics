@@ -1,9 +1,19 @@
 {
   "name": "@artale/pi-metrics",
   "version": "1.0.0",
-  "description": "Metrics collection",
+  "description": "Cyclomatic complexity, lines of code, file composition, tech debt indicators.",
   "keywords": [
-    "pi-package"
+    "pi-package",
+    "pi",
+    "pi-extension",
+    "metrics",
+    "cyclomatic",
+    "complexity",
+    "lines",
+    "code",
+    "file",
+    "composition",
+    "tech"
   ],
   "license": "MIT",
   "author": "artale",
