@@ -1,10 +1,45 @@
 {
   "name": "@artale/pi-metrics",
   "version": "1.0.0",
-  "description": "Code metrics and health. Lines of code, cyclomatic complexity, tech debt indicators by language.",
-  "keywords": ["pi-package", "pi-extension", "metrics", "complexity", "loc"],
+  "description": "Metrics collection",
+  "keywords": [
+    "pi-package"
+  ],
   "license": "MIT",
   "author": "artale",
-  "repository": { "type": "git", "url": "https://github.com/artale93/pi-metrics.git" },
-  "extensions": ["extensions/pi-metrics.ts"]
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/artale93/gh-repo.git",
+    "directory": "packages/pi-metrics"
+  },
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "pi -ne --no-tools -e \"extensions/pi-metrics.ts\" -p \"reply with one word: loaded\"",
+    "build": "echo \"build ok\""
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/pi-metrics.ts"
+    ]
+  },
+  "homepage": "https://gitlab.com/artale93/gh-repo/-/tree/master/packages/pi-metrics",
+  "bugs": {
+    "url": "https://gitlab.com/artale93/gh-repo/-/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.0.0"
+  },
+  "files": [
+    "README.md",
+    "extensions/**/*",
+    "src/**/*",
+    "policy/**/*"
+  ],
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.0"
+  }
 }

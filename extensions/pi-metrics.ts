@@ -7,7 +7,7 @@
  * /metrics complexity <f>  → cyclomatic complexity for a file
  * /metrics largest <dir>   → largest files
  */
-import type { ExtensionAPI } from "@mariozechner/pi-coding-agent";
+import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "@sinclair/typebox";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, extname, relative } from "node:path";
@@ -168,7 +168,7 @@ export default function (pi: ExtensionAPI) {
     name: "metrics_scan",
     description: "Scan a project for code metrics: lines by language, complexity, tech debt indicators.",
     parameters: Type.Object({ path: Type.String({ description: "Project directory" }) }),
-    execute: async (p) => {
+    execute: async (_toolCallId, p) => {
       const files = scanDir(p.path);
       const langs = groupByLang(files);
       return JSON.stringify({ files: files.length, languages: langs, techDebt: {
@@ -183,7 +183,7 @@ export default function (pi: ExtensionAPI) {
     name: "metrics_complexity",
     description: "Get cyclomatic complexity and line counts for a specific file.",
     parameters: Type.Object({ path: Type.String({ description: "File path" }) }),
-    execute: async (p) => {
+    execute: async (_toolCallId, p) => {
       const m = analyzeFile(p.path, ".");
       return m ? JSON.stringify(m, null, 2) : "Cannot analyze file.";
     }
